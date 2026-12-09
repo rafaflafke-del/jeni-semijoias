@@ -1,0 +1,19 @@
+<%- include('partials/header', { titulo: 'Criar conta' }) %>
+<main class="account-page">
+  <section class="account-card">
+    <span class="eyebrow">SEJA BEM-VINDA</span>
+    <h1>Crie sua <em>conta.</em></h1>
+    <p>Cadastre seus dados para acompanhar suas compras na Jeni.</p>
+    <% if (erro) { %><div class="form-alert"><%= erro %></div><% } %>
+    <form action="/cadastro" method="POST" class="account-form">
+      <label>Nome completo<input name="nome" required autocomplete="name"></label>
+      <label>E-mail<input type="email" name="email" required autocomplete="email"></label>
+      <label>Telefone / WhatsApp<input name="telefone" required autocomplete="tel"></label>
+      <label>Senha<input type="password" name="senha" required minlength="6" autocomplete="new-password"></label>
+      <label>Confirme sua senha<input type="password" name="confirmarSenha" required minlength="6" autocomplete="new-password"></label>
+      <button class="button button-dark full-button" type="submit">Criar minha conta</button>
+    </form>
+    <p class="account-switch">Já tem cadastro? <a href="/login">Entrar na minha conta</a></p>
+  </section>
+</main>
+<%- include('partials/footer') %>

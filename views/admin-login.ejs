@@ -1,0 +1,14 @@
+<%- include('partials/header', { titulo: 'Acesso administrativo' }) %>
+<main class="account-page"><section class="account-card">
+  <span class="eyebrow">JENI · ADMINISTRAÇÃO</span>
+  <h1>Bem-vinda <em>de volta</em></h1>
+  <p>Entre com o e-mail e a senha de administração da loja.</p>
+  <% if (erro) { %><div class="form-alert"><%= erro %></div><% } %>
+  <form class="account-form" action="/admin/login" method="POST">
+    <label>E-mail<input type="email" name="email" required></label>
+    <label>Senha<input type="password" name="senha" required></label>
+    <button class="button button-dark full-button" type="submit">Entrar no painel</button>
+  </form>
+  <a class="back-link" href="/">Voltar para a loja</a>
+</section></main>
+<%- include('partials/footer') %>

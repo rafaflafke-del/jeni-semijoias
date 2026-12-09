@@ -1,0 +1,29 @@
+<%- include('partials/header', { titulo: 'Painel administrativo' }) %>
+<main class="admin-page">
+  <div class="admin-top"><div><span class="eyebrow">JENI · ÁREA ADMINISTRATIVA</span><h1>Olá, <em><%= admin.nome %></em></h1><p>Gerencie sua loja em um só lugar.</p></div><form action="/admin/sair" method="POST"><button class="button button-outline">Sair do painel</button></form></div>
+  <nav class="admin-nav"><a class="active" href="/admin/painel">Visão geral</a><a href="/admin/produtos">Produtos e estoque</a><a href="/admin/pedidos">Pedidos</a><a href="/" target="_blank">Ver loja</a></nav>
+  <% if (produtosEstoqueCritico.length) { %>
+    <section class="stock-alerts" aria-live="polite">
+      <div class="stock-alerts-heading"><span class="eyebrow">ATENÇÃO AO ESTOQUE</span><strong><%= produtosEstoqueCritico.length %> aviso(s)</strong></div>
+      <% produtosEstoqueCritico.forEach(p => { %>
+        <div class="stock-alert <%= Number(p.estoque) === 0 ? 'stock-alert-empty' : 'stock-alert-last' %>">
+          <span class="stock-alert-icon"><%= Number(p.estoque) === 0 ? '!' : '!' %></span>
+          <div><strong><%= Number(p.estoque) === 0 ? 'Produto esgotado!' : 'Estoque acabando!' %></strong><p><%= p.nome %> — <%= Number(p.estoque) === 0 ? 'nenhuma unidade disponível' : 'resta apenas 1 unidade' %>.</p></div>
+          <a href="/admin/produtos/<%= p.id %>/editar">Atualizar estoque</a>
+        </div>
+      <% }) %>
+    </section>
+  <% } %>
+  <section class="admin-stats">
+    <article><span>Produtos cadastrados</span><strong><%= totalProdutos %></strong><a href="/admin/produtos">Gerenciar produtos</a></article>
+    <article><span>Pedidos recebidos</span><strong><%= totalPedidos %></strong><a href="/admin/pedidos">Acompanhar pedidos</a></article>
+    <article><span>Vendas confirmadas</span><strong>R$ <%= totalVendido.toFixed(2).replace('.', ',') %></strong><small>Soma dos pedidos com pagamento confirmado</small></article>
+  </section>
+  <section class="admin-panel"><div class="admin-panel-heading"><div><span class="eyebrow">MOVIMENTAÇÃO</span><h2>Pedidos recentes</h2></div><a class="text-link" href="/admin/pedidos">Ver todos</a></div>
+  <% if (!pedidosRecentes.length) { %><p class="admin-empty">Ainda não há pedidos registrados.</p><% } else { %>
+    <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Pedido</th><th>Cliente</th><th>Data</th><th>Total</th><th>Status</th></tr></thead><tbody>
+    <% pedidosRecentes.forEach(p => { %><tr><td><strong><%= p.id %></strong></td><td><%= p.cliente %></td><td><%= new Date(p.criadoEm).toLocaleDateString('pt-BR') %></td><td>R$ <%= p.total.toFixed(2).replace('.', ',') %></td><td><span class="status-pill"><%= p.status %></span></td></tr><% }) %>
+    </tbody></table></div>
+  <% } %></section>
+</main>
+<%- include('partials/footer') %>

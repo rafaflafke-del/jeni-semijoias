@@ -1,0 +1,16 @@
+<%- include('partials/header', { titulo: acao === 'novo' ? 'Novo produto' : 'Editar produto' }) %>
+<main class="admin-page">
+  <div class="admin-top"><div><span class="eyebrow">CATÁLOGO DA LOJA</span><h1><%= acao === 'novo' ? 'Adicionar' : 'Editar' %> <em>produto</em></h1><p>Preencha os dados que serão exibidos na vitrine.</p></div><a class="button button-outline" href="/admin/produtos">Voltar</a></div>
+  <section class="admin-panel admin-form-panel">
+    <% if (erro) { %><div class="form-alert"><%= erro %></div><% } %>
+    <form class="account-form" method="POST" action="<%= acao === 'novo' ? '/admin/produtos' : '/admin/produtos/' + produto.id %>">
+      <label>Nome do produto<input name="nome" value="<%= produto ? produto.nome : '' %>" required maxlength="120"></label>
+      <label>Categoria<select name="categoria" required><% ['Semijoias','Acessórios','Bolsas','Perfumes'].forEach(c => { %><option value="<%= c %>" <%= produto && produto.categoria === c ? 'selected' : '' %>><%= c %></option><% }) %></select></label>
+      <div class="form-grid"><label>Preço (R$)<input name="preco" type="number" min="0.01" step="0.01" value="<%= produto ? produto.preco : '' %>" required></label><label>Quantidade em estoque<input name="estoque" type="number" min="0" step="1" value="<%= produto ? produto.estoque : 0 %>" required></label></div>
+      <label>Descrição<textarea name="descricao" rows="4"><%= produto ? produto.descricao : '' %></textarea></label>
+      <label>Link da imagem<input name="imagem" type="url" value="<%= produto ? produto.imagem : '' %>" placeholder="https://..." required></label>
+      <button class="button button-dark full-button" type="submit">Salvar produto</button>
+    </form>
+  </section>
+</main>
+<%- include('partials/footer') %>

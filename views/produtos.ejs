@@ -1,0 +1,28 @@
+<%- include("partials/header", { titulo: "Produtos" }) %>
+<main class="catalog section-wrap">
+  <div class="catalog-intro"><span class="eyebrow">NOSSA SELEÇÃO</span><h1>Peças para <em>encantar.</em></h1><p>Encontre seus próximos favoritos.</p></div>
+  <form class="search-form" action="/produtos" method="GET">
+    <input type="hidden" name="categoria" value="<%= categoria %>">
+    <input type="search" name="busca" placeholder="Buscar produto..." value="<%= busca %>">
+    <button type="submit">Buscar ↗</button>
+  </form>
+  <div class="filter-row">
+    <% categorias.forEach(cat => { %>
+      <a class="filter-chip <%= categoria === cat ? 'active' : '' %>" href="/produtos?categoria=<%= encodeURIComponent(cat) %>"><%= cat %></a>
+    <% }) %>
+  </div>
+  <% if (produtos.length) { %>
+    <div class="product-grid catalog-grid">
+      <% produtos.forEach(produto => { %>
+        <article class="product-card">
+          <a href="/produto/<%= produto.id %>" class="product-image"><img src="<%= produto.imagem %>" alt="<%= produto.nome %>"><span class="product-tag"><%= produto.categoria %></span></a>
+          <div class="product-info"><div><h3><a href="/produto/<%= produto.id %>"><%= produto.nome %></a></h3><p><%= produto.categoria %></p></div><strong>R$ <%= produto.preco.toFixed(2).replace(".", ",") %></strong></div>
+          <button class="add-button" onclick="adicionarCarrinho(<%= produto.id %>, '<%= produto.nome.replace(/'/g, "\\'") %>', <%= produto.preco %>, '<%= produto.imagem %>')">Adicionar à sacola <span>+</span></button>
+        </article>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <div class="no-results"><h2>Nenhum produto encontrado</h2><p>Tente outra busca ou categoria.</p><a href="/produtos" class="text-link">Ver todos os produtos ↗</a></div>
+  <% } %>
+</main>
+<%- include("partials/footer") %>

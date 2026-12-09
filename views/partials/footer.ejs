@@ -1,0 +1,28 @@
+  <footer class="footer">
+    <div>
+      <div class="footer-brand">jeni</div>
+      <p>Detalhes que fazem você brilhar.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/produtos">Ver produtos</a>
+      <a href="/produtos?categoria=Semijoias">Semijoias</a>
+      <a href="/produtos?categoria=Perfumes">Perfumes</a>
+    </div>
+    <p class="copyright">© <%= new Date().getFullYear() %> Jeni Semijoias e Acessórios</p>
+  </footer>
+  <div class="cart-overlay" id="cart-overlay" onclick="fecharCarrinho()"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Sacola de compras">
+    <div class="cart-heading">
+      <div><span class="eyebrow">SUAS ESCOLHAS</span><h2>Sacola</h2></div>
+      <button class="close-cart" onclick="fecharCarrinho()" aria-label="Fechar sacola">×</button>
+    </div>
+    <div id="cart-items" class="cart-items"><p class="empty-cart">Sua sacola está vazia.</p></div>
+    <div class="cart-bottom">
+      <div class="cart-total"><span>Subtotal</span><strong id="cart-total">R$ 0,00</strong></div>
+      <p class="cart-note">O endereço e a forma de pagamento serão informados na finalização.</p>
+      <button class="button button-dark full-button" type="button" onclick="avisarCheckout()">Continuar</button>
+    </div>
+  </aside>
+  <script src="/js/loja.js"></script>
+</body>
+</html>

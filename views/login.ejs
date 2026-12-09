@@ -1,0 +1,17 @@
+<%- include('partials/header', { titulo: 'Entrar' }) %>
+<main class="account-page">
+  <section class="account-card">
+    <span class="eyebrow">QUE BOM TER VOCÊ AQUI</span>
+    <h1>Entre na sua <em>conta.</em></h1>
+    <p>Acesse para continuar sua compra e acompanhar seus pedidos.</p>
+    <% if (erro) { %><div class="form-alert"><%= erro %></div><% } %>
+    <form action="/login" method="POST" class="account-form">
+      <input type="hidden" name="proxima" value="<%= typeof proxima !== 'undefined' ? proxima : '' %>">
+      <label>E-mail<input type="email" name="email" required autocomplete="email"></label>
+      <label>Senha<input type="password" name="senha" required autocomplete="current-password"></label>
+      <button class="button button-dark full-button" type="submit">Entrar</button>
+    </form>
+    <p class="account-switch">Ainda não tem conta? <a href="/cadastro">Criar cadastro</a></p>
+  </section>
+</main>
+<%- include('partials/footer') %>

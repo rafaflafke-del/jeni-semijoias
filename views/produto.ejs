@@ -1,0 +1,14 @@
+<%- include("partials/header", { titulo: produto.nome }) %>
+<main class="product-detail section-wrap">
+  <div class="detail-image"><img src="<%= produto.imagem %>" alt="<%= produto.nome %>"></div>
+  <div class="detail-copy">
+    <span class="eyebrow"><%= produto.categoria %></span>
+    <h1><%= produto.nome %></h1>
+    <strong class="detail-price">R$ <%= produto.preco.toFixed(2).replace(".", ",") %></strong>
+    <p><%= produto.descricao %></p>
+    <p class="detail-small">Disponibilidade e prazo de entrega serão confirmados durante a finalização do pedido.</p>
+    <button class="button button-dark" onclick="adicionarCarrinho(<%= produto.id %>, '<%= produto.nome.replace(/'/g, "\\'") %>', <%= produto.preco %>, '<%= produto.imagem %>'); abrirCarrinho();">Adicionar à sacola <span>↗</span></button>
+    <a href="/produtos" class="back-link">← Voltar aos produtos</a>
+  </div>
+</main>
+<%- include("partials/footer") %>

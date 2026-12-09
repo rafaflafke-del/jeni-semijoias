@@ -1,0 +1,23 @@
+<%- include('partials/header', { titulo: 'Produtos e estoque' }) %>
+<main class="admin-page">
+  <div class="admin-top"><div><span class="eyebrow">CATÁLOGO DA LOJA</span><h1>Produtos e <em>estoque</em></h1><p>Cadastre novas peças e mantenha preços e quantidades atualizados.</p></div><a class="button button-dark" href="/admin/produtos/novo">Adicionar produto</a></div>
+  <nav class="admin-nav"><a href="/admin/painel">Visão geral</a><a class="active" href="/admin/produtos">Produtos e estoque</a><a href="/admin/pedidos">Pedidos</a><a href="/" target="_blank">Ver loja</a></nav>
+  <% if (produtosEstoqueCritico.length) { %>
+    <section class="stock-alerts" aria-live="polite">
+      <div class="stock-alerts-heading"><span class="eyebrow">AVISOS DE ESTOQUE</span><strong><%= produtosEstoqueCritico.length %> produto(s) precisam de atenção</strong></div>
+      <% produtosEstoqueCritico.forEach(p => { %>
+        <div class="stock-alert <%= Number(p.estoque) === 0 ? 'stock-alert-empty' : 'stock-alert-last' %>">
+          <span class="stock-alert-icon">!</span>
+          <div><strong><%= Number(p.estoque) === 0 ? 'Produto esgotado!' : 'Última unidade!' %></strong><p><%= p.nome %> — <%= Number(p.estoque) === 0 ? 'estoque zerado' : 'resta apenas 1 unidade' %>.</p></div>
+          <a href="/admin/produtos/<%= p.id %>/editar">Repor estoque</a>
+        </div>
+      <% }) %>
+    </section>
+  <% } %>
+  <section class="admin-panel">
+    <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Produto</th><th>Categoria</th><th>Preço</th><th>Estoque</th><th>Ações</th></tr></thead><tbody>
+    <% produtos.forEach(p => { %><tr><td><div class="admin-product"><img src="<%= p.imagem %>" alt=""><strong><%= p.nome %></strong></div></td><td><%= p.categoria %></td><td>R$ <%= p.preco.toFixed(2).replace('.', ',') %></td><td><span class="<%= p.estoque <= 3 ? 'stock-low' : 'stock-ok' %>"><%= p.estoque %> un.</span></td><td><div class="admin-actions"><a href="/admin/produtos/<%= p.id %>/editar">Editar</a><form action="/admin/produtos/<%= p.id %>/excluir" method="POST" onsubmit="return confirm('Deseja excluir este produto?')"><button type="submit">Excluir</button></form></div></td></tr><% }) %>
+    </tbody></table></div>
+  </section>
+</main>
+<%- include('partials/footer') %>

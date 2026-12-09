@@ -1,0 +1,41 @@
+JENI SEMIJOIAS E ACESSÓRIOS — ETAPA 3
+
+Esta etapa acrescenta o painel administrativo à loja.
+
+COMO ATUALIZAR
+1. Faça uma cópia da pasta atual da loja.
+2. Extraia esta pasta e abra-a no VS Code.
+3. Abra o terminal dentro da pasta Jeni-Semijoias.
+4. Execute: npm install
+5. Execute: node server.js
+6. Acesse: http://localhost:3000/admin
+
+PRIMEIRO ACESSO ADMINISTRATIVO
+Na primeira visita a /admin, a loja pedirá para criar o acesso administrativo.
+Crie um e-mail e uma senha forte com pelo menos 8 caracteres.
+A configuração inicial fica bloqueada depois que o primeiro administrador é criado.
+Não compartilhe essa senha com clientes.
+
+O QUE O PAINEL FAZ
+- Adiciona, edita e exclui produtos.
+- Atualiza preço, descrição, categoria, imagem por link e estoque.
+- Lista pedidos e dados de entrega.
+- Permite atualizar o status dos pedidos.
+- Ao marcar pagamento como confirmado, baixa o estoque uma única vez.
+- Se o pedido for cancelado depois da baixa, devolve as quantidades ao estoque.
+
+IMPORTANTE
+- O painel local ainda não é uma loja pronta para publicação na internet.
+- O pagamento ainda não é verificado automaticamente por banco/gateway.
+  Só marque "Pagamento confirmado" depois de conferir o recebimento real.
+- As imagens são cadastradas por URL; upload direto de fotos será uma etapa posterior.
+- O banco atual é um arquivo JSON local. Para publicar e atender várias pessoas com segurança,
+  será necessário migrar para banco de dados hospedado, configurar HTTPS, sessão segura,
+  backups e proteção adicional.
+
+
+ATUALIZAÇÃO DO WHATSAPP
+- Ao confirmar o checkout, o pedido é salvo e o WhatsApp da loja abre com a mensagem pronta.
+- A cliente precisa tocar em Enviar no WhatsApp para a loja receber o pedido.
+- O número configurado é +55 51 99882-2202 (5551998822202). Para alterar, edite WHATSAPP_LOJA no início de server.js (com código do país 55).
+- Pix e cartão são apenas opções para combinar com a loja; não existe cobrança automática.

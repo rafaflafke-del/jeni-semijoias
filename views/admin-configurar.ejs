@@ -1,0 +1,16 @@
+<%- include('partials/header', { titulo: 'Criar acesso administrativo' }) %>
+<main class="account-page"><section class="account-card">
+  <span class="eyebrow">ÁREA EXCLUSIVA DA LOJA</span>
+  <h1>Configure o <em>acesso</em></h1>
+  <p>Crie o primeiro acesso administrativo da Jeni. Esta tela ficará bloqueada depois que a conta for criada.</p>
+  <% if (erro) { %><div class="form-alert"><%= erro %></div><% } %>
+  <form class="account-form" action="/admin/configurar" method="POST">
+    <label>Nome<input name="nome" required maxlength="80"></label>
+    <label>E-mail<input type="email" name="email" required></label>
+    <label>Senha (mínimo 8 caracteres)<input type="password" name="senha" required minlength="8"></label>
+    <label>Confirme a senha<input type="password" name="confirmarSenha" required minlength="8"></label>
+    <button class="button button-dark full-button" type="submit">Criar acesso da loja</button>
+  </form>
+  <a class="back-link" href="/">Voltar para a loja</a>
+</section></main>
+<%- include('partials/footer') %>

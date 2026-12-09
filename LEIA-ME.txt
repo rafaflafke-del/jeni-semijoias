@@ -1,0 +1,22 @@
+JENI SEMIJOIAS E ACESSORIOS - ETAPA 2
+
+O que foi acrescentado:
+- Cadastro de clientes com senha criptografada.
+- Login e saída da conta.
+- Finalização do pedido com endereço.
+- Registro dos pedidos em database/loja.json.
+- Página de confirmação e histórico de pedidos.
+- Verificação da quantidade disponível ao montar o pedido.
+
+COMO ATUALIZAR O PROJETO
+1. Faça uma cópia da sua pasta atual Jeni-Semijoias.
+2. Extraia esta pasta atualizada.
+3. Abra a pasta Jeni-Semijoias no VS Code.
+4. No terminal, execute: npm install
+5. Depois execute: node server.js
+6. Abra http://localhost:3000
+
+IMPORTANTE
+Esta versão é uma etapa local de desenvolvimento. O pedido fica registrado como aguardando confirmação do pagamento. Ainda não existe cobrança automática, integração com Pix/cartão, cálculo de frete ou painel administrativo. O estoque não é baixado nesta etapa; isso será ligado à confirmação do pagamento na próxima etapa.
+
+Os dados locais ficam em database/loja.json. Faça cópia desse arquivo para guardar os cadastros e pedidos de teste. Não publique esta versão na internet como loja de produção: antes disso serão necessários ajustes de segurança, armazenamento de sessão e integração de pagamento.

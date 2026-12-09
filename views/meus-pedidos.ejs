@@ -1,0 +1,5 @@
+<%- include('partials/header', { titulo: 'Meus pedidos' }) %>
+<main class="catalog section-wrap"><div class="catalog-intro"><span class="eyebrow">SUA CONTA</span><h1>Meus <em>pedidos.</em></h1></div>
+<% if (!pedidos.length) { %><div class="no-results"><h2>Você ainda não fez pedidos</h2><a class="text-link" href="/produtos">Conhecer produtos ↗</a></div><% } else { %>
+<div class="orders-list"><% pedidos.forEach(pedido => { %><a class="order-row" href="/pedido/<%= pedido.id %>"><div><strong><%= pedido.id %></strong><span><%= new Date(pedido.criadoEm).toLocaleDateString('pt-BR') %></span></div><div><strong>R$ <%= pedido.total.toFixed(2).replace('.', ',') %></strong><span><%= pedido.status %></span></div></a><% }) %></div><% } %>
+</main><%- include('partials/footer') %>

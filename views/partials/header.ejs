@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jeni Semijoias e Acessórios: semijoias, acessórios, bolsas e perfumes.">
+  <title><%= typeof titulo !== "undefined" ? titulo + " | " : "" %>Jeni Semijoias e Acessórios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="top-strip">UM TOQUE DE ELEGÂNCIA PARA TODOS OS DIAS</div>
+  <header class="site-header">
+    <a class="brand" href="/">
+      <span class="brand-name">jeni</span>
+      <span class="brand-subtitle">SEMIJOIAS & ACESSÓRIOS</span>
+    </a>
+    <nav class="main-nav">
+      <a href="/">Início</a>
+      <a href="/produtos">Todos os produtos</a>
+      <a href="/produtos?categoria=Semijoias">Semijoias</a>
+      <a href="/produtos?categoria=Acessórios">Acessórios</a>
+      <a href="/produtos?categoria=Bolsas">Bolsas</a>
+      <a href="/produtos?categoria=Perfumes">Perfumes</a>
+    </nav>
+    <div class="account-nav">
+      <% if (cliente) { %>
+        <a href="/minha-conta/pedidos">Olá, <%= cliente.nome.split(' ')[0] %></a>
+        <form action="/sair" method="POST"><button type="submit">Sair</button></form>
+      <% } else { %>
+        <a href="/login">Entrar</a>
+      <% } %>
+    </div>
+    <button class="cart-button" type="button" onclick="abrirCarrinho()">
+      Sacola <span id="cart-count">0</span>
+    </button>
+  </header>

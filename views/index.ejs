@@ -1,0 +1,54 @@
+<%- include("partials/header", { titulo: "Início" }) %>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">NOVIDADES PARA VOCÊ</span>
+      <h1>Seu estilo,<br><em>seu brilho.</em></h1>
+      <p>Peças especiais, acessórios cheios de personalidade e detalhes que transformam qualquer momento.</p>
+      <a href="/produtos" class="button button-dark">Descobrir coleção <span>↗</span></a>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=1400" alt="Semijoias douradas em composição elegante">
+      <div class="image-note"><span>JENI SELEÇÃO</span><strong>Detalhes para<br>guardar na memória.</strong></div>
+    </div>
+    <div class="hero-number">01 <span>/ 04</span></div>
+  </section>
+
+  <section class="category-section section-wrap">
+    <div class="section-heading">
+      <div><span class="eyebrow">ENCONTRE O QUE COMBINA COM VOCÊ</span><h2>Explore nossas categorias</h2></div>
+      <a class="text-link" href="/produtos">Ver tudo ↗</a>
+    </div>
+    <div class="category-grid">
+      <a class="category-card" href="/produtos?categoria=Semijoias"><img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=800" alt="Semijoias"><span>01</span><h3>Semijoias</h3><b>Explorar ↗</b></a>
+      <a class="category-card" href="/produtos?categoria=Acessórios"><img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=800" alt="Acessórios"><span>02</span><h3>Acessórios</h3><b>Explorar ↗</b></a>
+      <a class="category-card" href="/produtos?categoria=Bolsas"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800" alt="Bolsas"><span>03</span><h3>Bolsas</h3><b>Explorar ↗</b></a>
+      <a class="category-card" href="/produtos?categoria=Perfumes"><img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=800" alt="Perfumes"><span>04</span><h3>Perfumes</h3><b>Explorar ↗</b></a>
+    </div>
+  </section>
+
+  <section class="featured-section">
+    <div class="section-wrap">
+      <div class="section-heading">
+        <div><span class="eyebrow">ESCOLHAS ESPECIAIS</span><h2>Favoritos da Jeni</h2></div>
+        <a class="text-link" href="/produtos">Ver coleção completa ↗</a>
+      </div>
+      <div class="product-grid">
+        <% produtos.slice(0, 4).forEach(produto => { %>
+          <article class="product-card">
+            <a href="/produto/<%= produto.id %>" class="product-image"><img src="<%= produto.imagem %>" alt="<%= produto.nome %>"><span class="product-tag"><%= produto.categoria %></span></a>
+            <div class="product-info"><div><h3><a href="/produto/<%= produto.id %>"><%= produto.nome %></a></h3><p><%= produto.categoria %></p></div><strong>R$ <%= produto.preco.toFixed(2).replace(".", ",") %></strong></div>
+            <button class="add-button" onclick="adicionarCarrinho(<%= produto.id %>, '<%= produto.nome.replace(/'/g, "\\'") %>', <%= produto.preco %>, '<%= produto.imagem %>')">Adicionar à sacola <span>+</span></button>
+          </article>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <section class="brand-note section-wrap">
+    <span class="eyebrow">JENI SEMIJOIAS & ACESSÓRIOS</span>
+    <p>Porque os pequenos detalhes<br><em>contam grandes histórias.</em></p>
+    <a href="/produtos" class="text-link">Encontre seu próximo favorito ↗</a>
+  </section>
+</main>
+<%- include("partials/footer") %>

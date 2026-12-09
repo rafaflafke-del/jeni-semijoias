@@ -1,0 +1,13 @@
+<%- include('partials/header', { titulo: 'Pedidos da loja' }) %>
+<main class="admin-page">
+  <div class="admin-top"><div><span class="eyebrow">VENDAS DA JENI</span><h1>Pedidos da <em>loja</em></h1><p>Atualize o andamento de cada pedido e confira os dados da compra.</p></div><a class="button button-outline" href="/admin/painel">Voltar ao painel</a></div>
+  <nav class="admin-nav"><a href="/admin/painel">Visão geral</a><a href="/admin/produtos">Produtos e estoque</a><a class="active" href="/admin/pedidos">Pedidos</a><a href="/" target="_blank">Ver loja</a></nav>
+  <% if (!pedidos.length) { %><section class="admin-panel"><p class="admin-empty">Nenhum pedido recebido ainda.</p></section><% } %>
+  <% pedidos.forEach(p => { %><section class="admin-panel order-admin-card">
+    <div class="order-admin-heading"><div><span class="eyebrow"><%= p.id %></span><h2><%= p.cliente %></h2><p><%= p.email %> · <%= new Date(p.criadoEm).toLocaleString('pt-BR') %></p></div><strong>R$ <%= p.total.toFixed(2).replace('.', ',') %></strong></div>
+    <div class="order-admin-details"><div><b>Itens</b><% p.itens.forEach(i => { %><p><%= i.quantidade %> × <%= i.nome %> — R$ <%= (i.preco * i.quantidade).toFixed(2).replace('.', ',') %></p><% }) %></div><div><b>Entrega</b><p><%= p.endereco.endereco %>, <%= p.endereco.numero %> <%= p.endereco.complemento || '' %></p><p><%= p.endereco.bairro %> — <%= p.endereco.cidade %>/<%= p.endereco.estado %></p><p>CEP: <%= p.endereco.cep %></p><p>Pagamento: <%= p.pagamento %></p></div></div>
+    <form class="status-form" action="/admin/pedidos/<%= p.id %>/status" method="POST"><label>Status do pedido<select name="status"><% ['Aguardando confirmação do pagamento','Pagamento confirmado','Em preparação','Enviado','Concluído','Cancelado'].forEach(s => { %><option value="<%= s %>" <%= p.status === s ? 'selected' : '' %>><%= s %></option><% }) %></select></label><button class="button button-dark" type="submit">Atualizar status</button></form>
+    <p class="stock-note"><%= p.estoqueBaixado ? 'Estoque já foi baixado após a confirmação.' : 'O estoque só será baixado quando o pagamento for confirmado.' %></p>
+  </section><% }) %>
+</main>
+<%- include('partials/footer') %>

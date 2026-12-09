@@ -1,0 +1,15 @@
+<%- include('partials/header', { titulo: 'Pedido recebido' }) %>
+<main class="account-page"><section class="account-card order-success">
+  <span class="eyebrow">PEDIDO REGISTRADO</span><h1>Obrigada pela <em>compra!</em></h1>
+  <p>Seu pedido foi registrado. A loja ainda precisa confirmar o pagamento com você.</p>
+  <div class="order-number"><span>Número do pedido</span><strong><%= pedido.id %></strong></div>
+  <div class="order-lines"><% pedido.itens.forEach(item => { %><p><span><%= item.quantidade %> × <%= item.nome %></span><strong>R$ <%= (item.preco * item.quantidade).toFixed(2).replace('.', ',') %></strong></p><% }) %></div>
+  <div class="order-total"><span>Total dos produtos</span><strong>R$ <%= pedido.total.toFixed(2).replace('.', ',') %></strong></div>
+  <p><strong>Status:</strong> <%= pedido.status %></p>
+  <p><strong>Pagamento:</strong> <%= pedido.pagamento %></p>
+  <a class="button button-dark full-button" href="<%= whatsappUrl %>" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a>
+  <p class="checkout-hint">Atenção: o pedido só chegará à loja quando você enviar a mensagem no WhatsApp.</p>
+  <a class="button button-dark full-button" href="/minha-conta/pedidos">Ver meus pedidos</a>
+  <a class="back-link" href="/produtos">Continuar comprando</a>
+</section></main>
+<%- include('partials/footer') %>

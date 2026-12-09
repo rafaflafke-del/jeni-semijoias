@@ -1,0 +1,57 @@
+<%- include('partials/header', { titulo: 'Finalizar pedido' }) %>
+<main class="checkout-page section-wrap">
+  <div class="catalog-intro"><span class="eyebrow">SÓ MAIS UM PASSO</span><h1>Finalizar <em>pedido.</em></h1><p>Olá, <%= cliente.nome %>! Confira seus dados de entrega.</p></div>
+  <form id="checkout-form" class="checkout-card">
+    <div class="checkout-section"><h2>Endereço de entrega</h2>
+      <div class="form-grid">
+        <label>CEP<input name="cep" required placeholder="00000-000" maxlength="9"></label>
+        <label>Estado<input name="estado" required maxlength="2" placeholder="RS"></label>
+        <label class="wide-field">Rua / Avenida<input name="endereco" required></label>
+        <label>Número<input name="numero" required></label>
+        <label>Complemento<input name="complemento"></label>
+        <label>Bairro<input name="bairro" required></label>
+        <label>Cidade<input name="cidade" required></label>
+      </div>
+    </div>
+    <div class="checkout-section"><h2>Forma de pagamento</h2>
+      <label class="payment-option"><input type="radio" name="pagamento" value="Pix - combinar confirmação" required> Pix — combinar pagamento pelo WhatsApp</label>
+      <label class="payment-option"><input type="radio" name="pagamento" value="Cartão - combinar pagamento"> Cartão — combinar pagamento pelo WhatsApp</label>
+      <p class="checkout-hint">O site não cobra automaticamente. Depois de confirmar, você será direcionada ao WhatsApp da loja com uma mensagem pronta. É necessário enviar essa mensagem para a loja receber seu pedido e combinar o pagamento.</p>
+    </div>
+    <div id="checkout-error" class="form-alert hidden"></div>
+    <button class="button button-dark full-button" type="submit">Confirmar pedido</button>
+  </form>
+</main>
+<script>
+document.getElementById('checkout-form').addEventListener('submit', async function(event) {
+  event.preventDefault();
+  const carrinho = JSON.parse(localStorage.getItem('jeni-sacola') || '[]');
+  const erro = document.getElementById('checkout-error');
+  const botao = this.querySelector('button[type="submit"]');
+  erro.classList.add('hidden');
+  if (!carrinho.length) { erro.textContent = 'Sua sacola está vazia.'; erro.classList.remove('hidden'); return; }
+  const dados = Object.fromEntries(new FormData(this).entries());
+  dados.itens = carrinho.map(item => ({ id: item.id, quantidade: item.quantidade }));
+  botao.disabled = true;
+  botao.textContent = 'Preparando seu pedido...';
+  try {
+    const resposta = await fetch('/pedidos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados) });
+    const resultado = await resposta.json();
+    if (!resposta.ok) {
+      erro.textContent = resultado.erro || 'Não foi possível registrar o pedido.';
+      erro.classList.remove('hidden');
+      botao.disabled = false;
+      botao.textContent = 'Confirmar pedido';
+      return;
+    }
+    localStorage.removeItem('jeni-sacola');
+    window.location.href = resultado.whatsappUrl;
+  } catch (e) {
+    erro.textContent = 'Não foi possível conectar. Confira sua internet e tente novamente.';
+    erro.classList.remove('hidden');
+    botao.disabled = false;
+    botao.textContent = 'Confirmar pedido';
+  }
+});
+</script>
+<%- include('partials/footer') %>
